@@ -541,17 +541,17 @@ check('hero-focus-kept', 'Focus moves to main#main, not body, when the button go
   await a.setMedia({ 'prefers-reduced-motion': 'reduce' });
   await focusAfter(a);
 
-  let armed = false, release;
+  // The other photo is held from the start: once a photo has loaded, the page reuses it and no later request reaches the rule.
+  let release;
   const gate = new Promise((r) => { release = r; });
   const held = [];
   const rule = (url) => {
-    if (!armed || !url.startsWith('https://photos.smugmug.com/')) return { fulfill: { body: PHOTO } };
+    if (!url.startsWith('https://photos.smugmug.com/') || url.includes(BUILD_PHOTO)) return { fulfill: { body: PHOTO } };
     held.push(url);
     return { wait: gate.then(() => ({ fail: true })) };
   };
   const b = await c.open('base', '/', { scale: true, viewport: [1280, 800], photos: rule });
   await b.waitForEval(`!!document.querySelector('.hpp')`, { what: 'the pause button' });
-  armed = true;
   await waitFor(() => held.length > 0, { timeout: 8000, what: 'a held photo request' });
   await tabTo(b, '.hpp');
   release();
@@ -1059,7 +1059,7 @@ check('search-404-nojs', 'With JavaScript off the 404 page is the hero, the home
 // ---------------------------------------------------------------------------------------------------------------------
 // Hero sizes
 
-check('hero-sizes', 'The home hero\'s photo size follows the screen (X2 up to 427px at 3x, X3 from 428px or at 4x), and the photo-post hero is 416px high (422.7px at 320px)', async (c) => {
+check('hero-sizes', 'The home hero\'s photo size follows the screen (X2 up to 427px at 3x, X3 from 428px or at 4x), and the photo-post hero is at least 416px high and grows with a title that wraps', async (c) => {
   const p = await c.open('base', '/', { js: false });
   const size = () => p.eval(`getComputedStyle(document.querySelector('header.hero')).backgroundImage.match(/\\/(M|L|XL|X2|X3|X4|X5)\\//)[1]`);
   const bad = [];
@@ -1074,11 +1074,19 @@ check('hero-sizes', 'The home hero\'s photo size follows the screen (X2 up to 42
   if (Math.abs(h - 245.64) > 0.1) bad.push(`home hero at 1280px is ${h}px high, expected 245.64`);
   assert(!bad.length, bad.join('; '));
   const q = await c.open('base', '/post/20260110-deep-headings/', { js: false });
-  for (const [w, want] of [[320, 422.7], [390, 416], [1280, 416]]) {
+  // The box is its 416px minimum or, where the text needs more, the text's height: how much a title wraps depends on the
+  // browser's fonts, so the check measures the text rather than expecting one height.
+  const box = () => q.eval(`(() => { const h = document.querySelector('.phero'); return [h.getBoundingClientRect().height, h.querySelector('.in').getBoundingClientRect().height]; })()`);
+  for (const w of [320, 390, 1280]) {
     await q.setViewport(w, 900);
-    const got = await q.eval(`document.querySelector('.phero').getBoundingClientRect().height`);
-    if (Math.abs(got - want) > 0.1) bad.push(`.phero at ${w}px is ${got}px high, expected ${want}`);
+    const [got, text] = await box();
+    const want = Math.max(416, text);
+    if (Math.abs(got - want) > 0.1) bad.push(`.phero at ${w}px is ${got}px high, expected ${want} (its text is ${text}px)`);
   }
+  await q.setViewport(320, 900);
+  await q.eval(`(() => { const t = document.querySelector('.phero h1'); t.textContent = (t.textContent + ' ').repeat(3); })()`);
+  const [long, longText] = await box();
+  if (!(longText > 416) || Math.abs(long - longText) > 0.1) bad.push(`.phero with a title three times as long at 320px is ${long}px high, its text ${longText}px: expected the text's height, over 416`);
   assert(!bad.length, bad.join('; '));
 });
 
