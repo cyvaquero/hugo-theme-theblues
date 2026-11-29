@@ -502,7 +502,7 @@ the person building the site.
   and in a post's series box under "Part N of M", for that series' feed. Home, the taxonomy indexes (`/tags/` and so
   on), About, Archive, Search and 404 have no such link. A page whose RSS output is turned off gets no link, and neither does a term
   with no pages in the main sections (its feed would be empty), in its header or in its `<head>`. In the series box, which can hold several links to different feeds, the link's name goes on
-  after its visible text, "Subscribe via RSS: Series name", so the links of a post in two series differ for assistive
+  after its visible text, "Subscribe via RSS : Series name", so the links of a post in two series differ for assistive
   technology. The link opens the feed as it is; the theme has no feed stylesheet.
 - Search is a static file, so after a deploy a visitor whose browser or CDN kept the old `/search/index.json` searches
   the old pages until the copy expires; a host that sends `Cache-Control: no-cache` (or a short `max-age`) for that one
