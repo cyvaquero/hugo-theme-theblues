@@ -541,17 +541,17 @@ check('hero-focus-kept', 'Focus moves to main#main, not body, when the button go
   await a.setMedia({ 'prefers-reduced-motion': 'reduce' });
   await focusAfter(a);
 
-  let armed = false, release;
+  // The other photo is held from the start: once a photo has loaded, the page reuses it and no later request reaches the rule.
+  let release;
   const gate = new Promise((r) => { release = r; });
   const held = [];
   const rule = (url) => {
-    if (!armed || !url.startsWith('https://photos.smugmug.com/')) return { fulfill: { body: PHOTO } };
+    if (!url.startsWith('https://photos.smugmug.com/') || url.includes(BUILD_PHOTO)) return { fulfill: { body: PHOTO } };
     held.push(url);
     return { wait: gate.then(() => ({ fail: true })) };
   };
   const b = await c.open('base', '/', { scale: true, viewport: [1280, 800], photos: rule });
   await b.waitForEval(`!!document.querySelector('.hpp')`, { what: 'the pause button' });
-  armed = true;
   await waitFor(() => held.length > 0, { timeout: 8000, what: 'a held photo request' });
   await tabTo(b, '.hpp');
   release();

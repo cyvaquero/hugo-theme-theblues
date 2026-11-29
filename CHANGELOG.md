@@ -3,6 +3,12 @@
 All notable changes to this theme are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions are git-flow tags with no `v` prefix.
 
+## [1.10.2] - 2026-11-29
+
+### Fixed
+- The README gives the series box's feed link name as assistive technology reads it, "Subscribe via RSS : Series name" (#417).
+- The `hero-focus-kept` browser check no longer times out on a slow or busy machine: it holds the second photo from the moment the page opens, instead of after the pause button appears, when the page may already have loaded both photos (#417).
+
 ## [1.10.1] - 2026-10-29
 
 ### Fixed
@@ -874,6 +880,7 @@ First release. Known limits are listed in the README.
 - `docs/retheme/`: decision records (D1 to D14; D14 deferred), the Clean White inventory, and the layout and palette mockups.
 - Apache-2.0 `LICENSE` and a `NOTICE` crediting Clean White and its upstreams.
 
+[1.10.2]: https://github.com/cyvaquero/hugo-theme-theblues/compare/1.10.1...1.10.2
 [1.10.1]: https://github.com/cyvaquero/hugo-theme-theblues/compare/1.10.0...1.10.1
 [1.10.0]: https://github.com/cyvaquero/hugo-theme-theblues/compare/1.9.0...1.10.0
 [1.9.0]: https://github.com/cyvaquero/hugo-theme-theblues/compare/1.8.0...1.9.0
