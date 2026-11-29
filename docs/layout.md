@@ -241,7 +241,7 @@ Measured on a 550-post site (about 450 pages, Hugo 0.167.0, production with `--m
   and still covers the hero box at that tier's widest viewport and highest pixel ratio. The three-x tier stops at 427px
   because X2's 1280px long edge covers 427 × 3 = 1281 device pixels (1px allowed) and no more; its 960px height also
   rules X2 out for the 416px photo-post hero (1248px at three-x), so there it only helps the 246px home hero. The 416px is `.phero`'s minimum height, not a bound: a title that wraps at a
-  narrow viewport makes the box taller (422.7px for the fixture's deep-headings post at 320px wide), and the sizes don't
+  narrow viewport makes the box taller, and the sizes don't
   cover that, so a tier's size can be shown slightly enlarged there. The last three tiers also serve the next size up: a URL
   that names X3 gets X4 (a 2047px long edge, when the photo has one) on a tier where X3 would fall short of the box at the
   tier's widest viewport and highest pixel ratio, which is the case for the 416px hero above two-x (1248px needed, 1067 or 900
