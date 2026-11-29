@@ -3,21 +3,11 @@
 All notable changes to this theme are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions are git-flow tags with no `v` prefix.
 
-## [1.10.3] - 2026-11-29
-
-### Fixed
-- The `hero-sizes` browser check no longer expects the fixture's photo-post hero to be exactly 422.7px high at 320px, a height that depends on how the browser's fonts wrap the title. It checks that the hero is its 416px minimum or the height of its text where that is more, and that a title three times as long makes it taller (#418).
-
-## [1.10.2] - 2026-11-29
-
-### Fixed
-- The README gives the series box's feed link name as assistive technology reads it, "Subscribe via RSS : Series name" (#417).
-- The `hero-focus-kept` browser check no longer times out on a slow or busy machine: it holds the second photo from the moment the page opens, instead of after the pause button appears, when the page may already have loaded both photos (#417).
-
-## [1.10.1] - 2026-10-29
+## [1.11.0] - 2026-11-29
 
 ### Fixed
 - The previous and next links of a post's series box and of the post navigation wrap a long unbroken title instead of widening the page, so a post next to a post with a long URL-like title no longer scrolls sideways at 320px (WCAG 1.4.10) (#415).
+- The README gives the series box's feed link name as assistive technology reads it, "Subscribe via RSS : Series name", and the `hero-focus-kept` and `hero-sizes` browser checks no longer fail on a busy machine or with other fonts (#417, #418).
 
 ## [1.10.0] - 2026-10-27
 
@@ -885,9 +875,7 @@ First release. Known limits are listed in the README.
 - `docs/retheme/`: decision records (D1 to D14; D14 deferred), the Clean White inventory, and the layout and palette mockups.
 - Apache-2.0 `LICENSE` and a `NOTICE` crediting Clean White and its upstreams.
 
-[1.10.3]: https://github.com/cyvaquero/hugo-theme-theblues/compare/1.10.2...1.10.3
-[1.10.2]: https://github.com/cyvaquero/hugo-theme-theblues/compare/1.10.1...1.10.2
-[1.10.1]: https://github.com/cyvaquero/hugo-theme-theblues/compare/1.10.0...1.10.1
+[1.11.0]: https://github.com/cyvaquero/hugo-theme-theblues/compare/1.10.0...1.11.0
 [1.10.0]: https://github.com/cyvaquero/hugo-theme-theblues/compare/1.9.0...1.10.0
 [1.9.0]: https://github.com/cyvaquero/hugo-theme-theblues/compare/1.8.0...1.9.0
 [1.8.0]: https://github.com/cyvaquero/hugo-theme-theblues/compare/1.7.0...1.8.0
